@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /WPF/FluxDB
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: gomod
+    directory: /Installer
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: gomod
+    directory: /Log_Viewer
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

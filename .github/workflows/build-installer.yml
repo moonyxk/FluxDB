@@ -2,15 +2,7 @@ name: Build Installer
 
 on:
   push:
-    branches: [main]
-    paths:
-      - "Installer/**"
-      - ".github/workflows/build-installer.yml"
   pull_request:
-    branches: [main]
-    paths:
-      - "Installer/**"
-      - ".github/workflows/build-installer.yml"
 
 jobs:
   build:
@@ -23,7 +15,8 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
-          go-version: "1.22"
+          go-version-file: Installer/go.mod
+          cache-dependency-path: Installer/go.sum
 
       - name: Build Installer
         run: |

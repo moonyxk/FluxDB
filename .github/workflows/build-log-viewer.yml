@@ -2,15 +2,7 @@ name: Build Log Viewer
 
 on:
   push:
-    branches: [main]
-    paths:
-      - "Log_Viewer/**"
-      - ".github/workflows/build-log-viewer.yml"
   pull_request:
-    branches: [main]
-    paths:
-      - "Log_Viewer/**"
-      - ".github/workflows/build-log-viewer.yml"
 
 jobs:
   build:
@@ -23,7 +15,8 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
-          go-version: "1.22"
+          go-version-file: Log_Viewer/go.mod
+          cache-dependency-path: Log_Viewer/go.sum
 
       - name: Build Log Viewer
         run: |

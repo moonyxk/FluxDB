@@ -18,7 +18,8 @@ install:
   - go -C Log_Viewer mod download
 
 script:
-  - "$HOME/.dotnet/dotnet.exe publish WPF/FluxDB/FluxDB.csproj -c Release -o bin"
+  - "$HOME/.dotnet/dotnet.exe restore WPF/FluxDB/FluxDB.csproj --configfile NuGet.Config"
+  - "$HOME/.dotnet/dotnet.exe publish WPF/FluxDB/FluxDB.csproj -c Release --no-restore -o bin"
   - go -C Installer build -ldflags="-s -w" -o ../bin/FluxDB-Installer.exe .
   - mkdir -p bin/components
   - go -C Log_Viewer build -ldflags="-s -w" -o ../bin/components/Log_Viewer.exe .

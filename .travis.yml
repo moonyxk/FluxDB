@@ -1,0 +1,24 @@
+os: windows
+language: go
+go:
+  - "1.26.1"
+
+before_install:
+  - |
+    powershell -NoProfile -ExecutionPolicy Bypass -Command '
+    $ErrorActionPreference = "Stop"
+    $installScript = Join-Path $env:TEMP "dotnet-install.ps1"
+    Invoke-WebRequest -Uri "https://dot.net/v1/dotnet-install.ps1" -OutFile $installScript
+    & $installScript -Channel 10.0 -InstallDir (Join-Path $env:USERPROFILE ".dotnet")
+    if (-not (Test-Path (Join-Path $env:USERPROFILE ".dotnet\dotnet.exe"))) { exit 1 }
+    '
+
+install:
+  - go -C Installer mod download
+  - go -C Log_Viewer mod download
+
+script:
+  - "$HOME/.dotnet/dotnet.exe publish WPF/FluxDB/FluxDB.csproj -c Release -o bin"
+  - go -C Installer build -ldflags="-s -w" -o ../bin/FluxDB-Installer.exe .
+  - mkdir -p bin/components
+  - go -C Log_Viewer build -ldflags="-s -w" -o ../bin/components/Log_Viewer.exe .
